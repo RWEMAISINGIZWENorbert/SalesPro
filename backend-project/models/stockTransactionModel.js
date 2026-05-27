@@ -9,7 +9,10 @@ const stockTransactionSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: "warehouse"
     },
-    transactionType: String,
+    transactionType: {
+        type: String,
+        enum: ['stockin', 'stockout']
+    },
     quantityMoved: Number,
     totalPrice: Number,
 },{

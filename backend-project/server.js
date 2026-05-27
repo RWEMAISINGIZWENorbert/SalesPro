@@ -4,6 +4,8 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import dbConnect from './config/connectDB.js';
 import userRouter from './routes/userRoutes.js';
+import productRouter from './routes/productRoutes.js';
+import warehouseRouter from './routes/warehouseRoutes.js';
 
 dotenv.config();
 const app = express();
@@ -22,12 +24,14 @@ app.get('/', (req, res) => {
 });
 
 app.use("/auth", userRouter);
+app.use('/product', productRouter); 
+app.use('/warehouse', warehouseRouter);
 
 // Connect to database
 dbConnect().then(() => {
     console.log("Database connected");
     app.listen(process.env.PORT, () => {
-      console.log(`Server is running on port ${process.env.PORT}`);
+      console.log(`Server is running on http://localhost:${process.env.PORT}`);
     });
 }).catch((error) => {
     console.log(error);
