@@ -4,11 +4,10 @@ import Layout from './LayOut'; // Note: matches your file casing 'LayOut.jsx'
 
 // Import all your dashboard views
 import Dashboard from './Dashboard'
-import Page1 from './Page1';
-import Page2 from './Page2';
-import Page3 from './Page3';
-import Page4 from './Page4';
-import Page5 from './Page5';
+import Products from './Products';
+import Warehouse from './Warehouse';
+import Transactions from './Transactions';
+import Reports from './Reports';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext'; 
 
@@ -66,11 +65,10 @@ const DashboardLayout = () => {
           {/* 3. Render sub-pages based on the URL path */}
           <Routes>
             <Route index element={<Dashboard />} />
-            <Route path="page1" element={<Page1 />} />
-            <Route path="page2" element={<Page2 />} />
-            <Route path="page3" element={<Page3 />} />
-            <Route path="page4" element={<Page4 />} />
-            <Route path="page5" element={<Page5 />} />
+            <Route path="products" element={<Products />} />
+            <Route path="warehouse" element={<Warehouse />} />
+            <Route path="transactions" element={<Transactions />} />
+            <Route path="reports" element={<Reports />} />
           </Routes>
         </Layout>
       </div>

@@ -40,11 +40,10 @@ const SideBar = ({ activeView, onViewChange, onLogout }) => {
   // 1. Defining the specific items for our Market Vendor app
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard Overview', icon: <DashboardIcon /> },
-    { id: 'page1', label: 'Page 2', icon: <VendorsIcon /> }, // Added
-    { id: 'page2', label: 'Page 3', icon: <StallIcon /> },
-    { id: 'page3', label: 'Page 4', icon: <AllocationIcon /> }, // Added
-    { id: 'page4', label: 'Page 5', icon: <PaymentIcon /> },
-    { id: 'page5', label: 'Page 6', icon: <ReportIcon /> },
+    { id: 'products', label: 'Products', icon: <VendorsIcon /> }, // Added
+    { id: 'warehouse', label: 'Warehouse', icon: <StallIcon /> },
+    { id: 'transactions', label: 'Transactions', icon: <AllocationIcon /> }, // Added
+    { id: 'reports', label: 'Reports', icon: <ReportIcon /> },
   ];
 
   return (
