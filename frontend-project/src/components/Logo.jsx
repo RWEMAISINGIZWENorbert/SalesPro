@@ -4,7 +4,7 @@ const Logo = ({ className = "" }) => {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <h1 className="text-xl md:text-2xl font-bold tracking-tight text-text-high">
-        Market<span className="text-primary">Vendor</span>
+        Sales<span className="text-primary">Pro</span>
       </h1>
       <div className="h-1.5 w-1.5 bg-primary rounded-full" />
     </div>

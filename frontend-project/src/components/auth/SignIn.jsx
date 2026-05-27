@@ -5,6 +5,7 @@ import { snackbar } from '../Snackbar';
 import { useNavigate } from 'react-router-dom';
 import authService from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
+import Logo from '../Logo';
 
 const SignIn = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -56,7 +57,7 @@ const SignIn = () => {
         {/* Project Name (Centered) */}
         <div className="text-center mb-10">
           <h1 className="text-3xl font-bold tracking-tight text-text-high drop-shadow-sm">
-            Market<span className="text-primary">Vendor</span>
+            Sales<span className="text-primary">Pro</span>
           </h1>
           <div className="h-1 w-12 bg-primary mx-auto mt-2 rounded-full opacity-50" />
         </div>

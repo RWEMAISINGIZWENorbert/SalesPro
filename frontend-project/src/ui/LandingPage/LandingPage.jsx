@@ -10,8 +10,8 @@ function LandingPage() {
       <LandingNavBar />
 
       <Hero
-        title="Automate Your Vendor Management Today"
-        subtitle="The smartest way to handle market stall allocations and vendor payments."
+        title="Automate Your Stock Management Today"
+        subtitle="The smartest way to handle products and transactions for the wareouse efficiently"
         onSignIn={() => navigate('/signin')}
         onSignUp={() => navigate('/signup')}
       />

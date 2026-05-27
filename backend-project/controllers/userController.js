@@ -4,9 +4,9 @@ import userModel from "../models/userModel.js";
 export const register = async (req,res) => {
 
     try{
-        const { email, password } = req.body;
+        const { username, password } = req.body;
 
-        const exist = await userModel.findOne({email});
+        const exist = await userModel.findOne({username});
         if(exist){
             return res.status(400).json({
                 success : false, 
@@ -17,7 +17,7 @@ export const register = async (req,res) => {
         const hashedPassword = await bcrypt.hash(password,10);
 
         const user = await userModel.create({
-            email,
+            username,
             password : hashedPassword
         });
 
@@ -38,9 +38,9 @@ export const register = async (req,res) => {
 
 export const login = async(req,res) => {
     try {
-        const {email, password} = req.body;
+        const {username, password} = req.body;
         
-        const user = await userModel.findOne({email});
+        const user = await userModel.findOne({username});
         if(!user){
             return res.status(400).json({
                 success : false, 
