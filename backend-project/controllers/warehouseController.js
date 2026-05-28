@@ -6,7 +6,8 @@ export const getAll = async (req,res) => {
 
            return res.status(200).json({
             msg: "warehouse retrieved successfully",
-            data: warehouses
+            data: warehouses,
+            success: true
            });
 
        }catch(error){ 
@@ -41,7 +42,8 @@ export const getAll = async (req,res) => {
         await warehouse.save();
         return res.status(201).json({
             msg: "warehouse created successfully",
-            data: warehouse
+            data: warehouse,
+            success: true
         });
 
     }catch(error){

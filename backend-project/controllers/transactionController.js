@@ -8,7 +8,8 @@ export const getAll = async (req,res) => {
 
         return res.status(200).json({
             msg: "Transactions retrieved successfully",
-            data: transactions
+            data: transactions,
+            success: true
         });
 
     }catch(error){
@@ -103,6 +104,13 @@ export const getAll = async (req,res) => {
 
         await transaction.save();
         await productWithTransaction.save();
+        const savedTransaction = transaction.populate('product').populate('warehouse');
+
+        return res.status(200).json({
+             msg: "Transaction updated suucesfully",
+             data: savedTransaction,
+             success: true
+        })
 
     }catch(error){
         return res.status(500).json({
@@ -124,7 +132,8 @@ export const getAll = async (req,res) => {
          }
 
          return res.status(200).json({
-            msg: "Transaction deleted succesflly",  
+            msg: "Transaction deleted succesflly",
+            success: true  
          });
          
 

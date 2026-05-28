@@ -6,7 +6,8 @@ export const getAll = async (req,res) => {
 
            return res.status(200).json({
             msg: "Products retrieved successfully",
-            data: products
+            data: products,
+            success: true
            });
 
        }catch(error){ 
@@ -29,8 +30,9 @@ export const getAll = async (req,res) => {
             supplierName, 
             dateReceived 
         } = req.body;
+        console.log("Request Body", req.body);
 
-        if(!productCode || !productName || !category ||  !unityPrice || !supplierName || !dateReceived){
+        if(!productCode || !productName || !category ||  !unityPrice || !supplierName){
             return res.status(400).json({
                 msg: "All fields are required"
             })
@@ -51,17 +53,19 @@ export const getAll = async (req,res) => {
             quantityInStock: quantityInStock || 0, 
             unityPrice, 
             supplierName, 
-            dateReceived
+            dateReceived: dateReceived || Date.now()
         });
 
         await newProduct.save();
 
         return res.status(201).json({
             msg: "Product created successfully",
-            data: newProduct
+            data: newProduct,
+            success: true
         });
 
      }catch(error){
+         console.log("Error Occured", error);
          return res.status(500).json({
              msg: "Internal Server Error",
              error: error.message
@@ -96,7 +100,8 @@ export const getAll = async (req,res) => {
 
         return res.status(200).json({
             msg: "Product updated successfully",
-            data: updatedProduct
+            data: updatedProduct,
+            success: true
         });
 
      }catch(error){
@@ -120,7 +125,8 @@ export const getAll = async (req,res) => {
         }
 
         return res.status(200).json({
-            msg: "Product deleted successfully"
+            msg: "Product deleted successfully",
+            success: true
         });
 
      }catch(error){

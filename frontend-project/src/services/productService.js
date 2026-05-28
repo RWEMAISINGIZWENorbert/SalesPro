@@ -7,11 +7,11 @@ const productService = {
      },
 
     create: async (payload) => {
-        const response = await apiClient.post('/product', {payload});
+        const response = await apiClient.post('/product', payload);
         return response.data;
     },
     update: async (id, payload) => {
-        const response = await apiClient.put(`/product/${id}`, {payload});
+        const response = await apiClient.put(`/product/${id}`, payload);
         return response.data
     },
     delete: async (id) => {

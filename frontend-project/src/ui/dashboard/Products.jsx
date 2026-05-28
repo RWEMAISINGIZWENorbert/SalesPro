@@ -19,8 +19,8 @@ const Products = () => {
   const [newProductCode, setNewProductCode] = useState('');
   const [newproductName, setNewproductName] = useState('');
   const [newCategory, setNewCategory] = useState('');
-  const [newquantityInStock, setNewquantityInStock] = useState('');
-  const [newunityPrice, setNewunityPrice] = useState('');
+  const [newquantityInStock, setNewquantityInStock] = useState(0);
+  const [newunityPrice, setNewunityPrice] = useState(0);
   const [newSupplierName, setNewSupplierName] = useState('');
   const [dateReceived, setDateReceived] = useState('');
 
@@ -95,7 +95,7 @@ const Products = () => {
             text="Delete" 
             variant="danger" 
             className="px-3 py-1 text-xs" 
-            onClick={() => handleDeleteVendor(row._id)} 
+            onClick={() => handleDeleteProduct(row._id)} 
           />
         </div>
       )
@@ -110,7 +110,7 @@ const Products = () => {
          productName: newproductName,
          category: newCategory,
          quantityInStock: newquantityInStock,
-         unityPrice: newProductCode,
+         unityPrice: newunityPrice,
          supplierName: newSupplierName,
          dateReceived: dateReceived,
        });
@@ -144,7 +144,8 @@ const Products = () => {
 
       if (result.success) {
         snackbar.success("Product updated!");
-        setVendors(prev => prev.map(v => v._id === editingVendor._id ? result.data : v));
+        console.log(result.data);
+        setProducts(prev => prev.map(v => v._id === editingProduct._id ? result.data : v));
         handleCloseEditModal();
       }
     } catch (err) {
@@ -227,12 +228,30 @@ const Products = () => {
               <Input label= 'Product Code' value ={newProductCode} onChange = {(e) => setNewProductCode(e.target.value)}/>
               <Input label= 'Product Name' value ={newproductName} onChange = {(e) => setNewproductName(e.target.value)}/>
               <Input label= 'Category' value ={newCategory} onChange = {(e) => setNewCategory(e.target.value)}/>
-              <Input label= 'Quantity' value ={newquantityInStock} onChange = {(e) => setNewquantityInStock(e.target.value)}/>
-              <Input label= 'unity price' value ={newunityPrice} onChange = {(e) => setNewunityPrice(e.target.value)}/>
+              <Input label= 'Quantity' value ={newquantityInStock} type='Number' onChange = {(e) => setNewquantityInStock(e.target.value)}/>
+              <Input label= 'unity price' value ={newunityPrice} type='Number' onChange = {(e) => setNewunityPrice(e.target.value)}/>
               <Input label= 'Supplier Name' value ={newSupplierName} onChange = {(e) => setNewSupplierName(e.target.value)}/>
-             </div> 
-               
+             </div>            
             </Modal> 
+            <Modal
+                isOpen={isEditModalOpen}
+                onClose={handleCloseEditModal}
+                title={"Edit Product"}
+                footer={
+                   <>
+                    <Button text = 'Cancel' variant='secondary' onClick={handleCloseEditModal}/>
+                    <Button text = 'Save' variant='primary' onClick={handleUpdateProduct} loading={isActionLoading}/>
+                   </>
+                }
+            >
+              <Input label= 'Product Code' value ={editProductCode} onChange = {(e) => setEditProductCode(e.target.value)}/>
+              <Input label= 'Product Name' value ={editproductName} onChange = {(e) => setEditproductName(e.target.value)}/>
+              <Input label= 'Category' value ={editCategory} onChange = {(e) => setEditCategory(e.target.value)}/>
+              <Input label= 'Quantity' value ={editquantityInStock} type='Number' onChange = {(e) => setEditquantityInStock(e.target.value)}/>
+              <Input label= 'unity price' value ={editunityPrice} type='Number' onChange = {(e) => setEditunityPrice(e.target.value)}/>
+              <Input label= 'Supplier Name' value ={editSupplierName} onChange = {(e) => setEditSupplierName(e.target.value)}/> 
+               
+            </Modal>  
         </div>
      );
 }
